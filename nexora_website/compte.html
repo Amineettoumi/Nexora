@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon compte — NEXORA</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><a class="logo" href="index.html"><span class="logo-mark">N</span>NEXORA<span class="logo-dot">.</span></a><nav class="nav"><a href="index.html">Accueil</a><a href="shop.html">Boutique</a></nav><div class="header-actions"><a class="login-link active" href="compte.html">Mon compte</a><a class="cart-link" href="cart.html">Panier <span class="cart-count">0</span></a></div></header>
+<main class="container page-main">
+  <div class="page-intro compact"><p class="eyebrow">ESPACE PERSONNEL</p><h1>Mon <span>compte.</span></h1></div>
+  <section class="login-card account-card">
+    <div id="account-loading" class="login-intro">Chargement du compte…</div>
+    <div id="account-content" class="hidden">
+      <p class="eyebrow">IDENTITÉ</p><h2 id="account-name"></h2><p id="account-email" class="login-intro"></p>
+      <button id="account-logout" class="button" type="button">Se déconnecter</button>
+      <h2 style="margin-top:32px">Mes commandes</h2>
+      <p class="login-intro">Affichage limité aux 100 dernières commandes.</p>
+      <div id="account-orders"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-inner"><small>© 2026 NEXORA · Projet éducatif</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="supabaseClient.js"></script><script src="app.js"></script>
+</body>
+</html>
