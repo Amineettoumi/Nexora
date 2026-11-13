@@ -1,2 +1,0 @@
-window.NEXORA_SUPABASE_CONFIG = { url: "https://pmpdtcvqujxelubtptks.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcGR0Y3ZxdWp4ZWx1YnRwdGtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3NjYxNjgsImV4cCI6MjEwODM0MjE2OH0.uyGtEQCywfvoIB-C9UqyZwOYDLR8XWdfrdug70GTCPk" };
-
