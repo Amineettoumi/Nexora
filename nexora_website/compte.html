@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account — NEXORA</title><meta name="description" content="View your NEXORA account information and recent demo orders."><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><a class="logo" href="index.html"><span class="logo-mark">N</span>NEXORA<span class="logo-dot">.</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a></nav><div class="header-actions"><a class="login-link active" href="compte.html">My account</a><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></div></header>
+<main class="container page-main">
+  <div class="page-intro compact"><p class="eyebrow">PERSONAL ACCOUNT</p><h1>My <span>account.</span></h1></div>
+  <section class="login-card account-card">
+    <div id="account-loading" class="login-intro">Loading your account…</div>
+    <div id="account-content" class="hidden">
+      <p class="eyebrow">IDENTITY</p><h2 id="account-name"></h2><p id="account-email" class="login-intro"></p>
+      <button id="account-logout" class="button" type="button">Log out</button>
+      <h2 style="margin-top:32px">My orders</h2>
+      <p class="login-intro">Showing up to the 100 most recent orders.</p>
+      <div id="account-orders"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-inner"><small>© 2026 NEXORA · Educational project demo</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="supabaseClient.js"></script><script src="app.js"></script>
+</body>
+</html>

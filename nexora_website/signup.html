@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up — NEXORA</title><meta name="description" content="Create a NEXORA account to use account features and demo orders."><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html"><span class="logo-mark">N</span>NEXORA<span class="logo-dot">.</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a></nav>
+  <div class="header-actions"><a class="login-link" href="login.html">Login</a><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></div>
+</header>
+<main class="container page-main login-page">
+  <section class="login-card">
+    <p class="eyebrow">NEW ACCOUNT</p>
+    <h1>Join <span>NEXORA.</span></h1>
+    <form id="signup-form" class="login-form">
+      <label>First name<input id="signup-first-name" type="text" required autocomplete="given-name"></label>
+      <label>Last name<input id="signup-last-name" type="text" required autocomplete="family-name"></label>
+      <label>Email<input id="signup-email" type="email" required autocomplete="email"></label>
+      <label>Password<input id="signup-password" type="password" required minlength="6" autocomplete="new-password"></label>
+      <label>Confirm password<input id="signup-password-confirm" type="password" required minlength="6" autocomplete="new-password"></label>
+      <button id="signup-submit" class="button button-primary" type="submit">Create my account ↗</button>
+      <p id="signup-feedback" class="form-feedback" aria-live="polite"></p>
+    </form>
+    <p class="login-intro">Already have an account? <a href="login.html">Log in</a></p>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-inner"><a class="logo" href="index.html"><span class="logo-mark">N</span>NEXORA<span class="logo-dot">.</span></a><p>Technology, next level.</p><small>© 2026 NEXORA · Educational project demo</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="supabaseClient.js"></script><script src="app.js"></script>
+</body>
+</html>
