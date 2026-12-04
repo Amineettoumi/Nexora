@@ -1,12 +1,12 @@
 const PRODUCTS = [
-  {id:"game-pass",name:"Game Pass Ultimate",category:"digital",categoryLabel:"Digital product",price:59,emoji:"✦",image:"assets/gamepass.jpg",tag:"POPULAR",description:"A gaming subscription concept for your digital library.",details:"A sample digital subscription listing for the NEXORA class project. Add it to your cart to test persistent cart functionality.",specs:["Digital product demo","Sample price in TND","Instant-style delivery concept"]},
-  {id:"steam-card",name:"Steam Wallet Card",category:"gaming",categoryLabel:"Gaming",price:35,emoji:"◈",image:"assets/steam.jpg",tag:"BESTSELLER",description:"Top up your wallet and discover your next game.",details:"A demo gaming gift card listing. In a real store, regional compatibility and delivery details would be clearly stated.",specs:["Digital code concept","Check region compatibility","Demo product"]},
-  {id:"psn-card",name:"PlayStation Store Card",category:"gaming",categoryLabel:"Gaming",price:50,emoji:"△",image:"assets/playstation.jpg",tag:"GAMING",description:"A little more credit for your next adventure.",details:"A fictional catalog entry for demonstrating product pages and the shopping cart. No real code is supplied.",specs:["Digital card concept","Regional restrictions may apply","Demo product"]},
-  {id:"keyboard",name:"Mechanical Keyboard",category:"pc",categoryLabel:"PC components",price:189,emoji:"⌨",image:"assets/keyboard.jpg",tag:"SETUP PICK",description:"Tactile keys and a clean desk-ready design.",details:"A sample mechanical keyboard product. Use the page to demonstrate product information, pricing, and adding items to the cart.",specs:["Mechanical-style keyboard","Wired USB concept","Demo specification"]},
-  {id:"gpu",name:"GeForce RTX Graphics Card",category:"pc",categoryLabel:"PC components",price:1299,emoji:"▰",image:"assets/rtx4080.jpg",tag:"POWER",description:"A graphics upgrade for ambitious gaming builds.",details:"This is a sample graphics card listing, not a live offer. Its price and specification are illustrative only.",specs:["Graphics card concept","Check compatibility before purchase","Demo specification"]},
-  {id:"mouse",name:"Wireless Gaming Mouse",category:"pc",categoryLabel:"PC components",price:119,emoji:"⌁",image:"assets/Mouse.jpg",tag:"ESSENTIAL",description:"Lightweight control for work and play.",details:"A sample peripheral listing used to demonstrate the NEXORA storefront experience.",specs:["Wireless mouse concept","Ergonomic design","Demo specification"]},
-  {id:"office-suite",name:"Productivity Suite",category:"digital",categoryLabel:"Digital product",price:79,emoji:"▦",image:"assets/office.jpg",tag:"WORK SMART",description:"A software bundle concept for your everyday workflow.",details:"A sample software listing. A real store should state license terms, device limits, and supported platforms.",specs:["Software listing concept","License terms must be verified","Demo product"]},
-  {id:"headset",name:"Gaming Headset",category:"pc",categoryLabel:"PC components",price:159,emoji:"◉",image:"assets/casque.jpg",tag:"IMMERSIVE",description:"A comfortable audio companion for long sessions.",details:"A fictional headset listing with illustrative price and details for a school project.",specs:["Gaming headset concept","Microphone included in concept","Demo specification"]}
+  {id:"game-pass",name:"Game Pass Ultimate",category:"digital",categoryLabel:"Digital product",price:59,emoji:"✦",image:"assets/xbox-game-pass-ultimate-card.jpg",imageAlt:"Xbox Game Pass Ultimate 12-month card on a purple gaming background",tag:"POPULAR",description:"A gaming subscription concept for your digital library.",details:"A sample digital subscription listing for the NEXORA class project. Add it to your cart to test persistent cart functionality.",specs:["Digital product demo","Sample price in TND","Instant-style delivery concept"]},
+  {id:"steam-card",name:"Steam Wallet Card",category:"gaming",categoryLabel:"Gaming",price:35,emoji:"◈",image:"assets/steam-wallet-gift-card.jpg",imageAlt:"Blue Steam Wallet gift card marked with a 50 euro value",tag:"BESTSELLER",description:"Top up your wallet and discover your next game.",details:"A demo gaming gift card listing. In a real store, regional compatibility and delivery details would be clearly stated.",specs:["Digital code concept","Check region compatibility","Demo product"]},
+  {id:"psn-card",name:"PlayStation Store Card",category:"gaming",categoryLabel:"Gaming",price:50,emoji:"△",image:"assets/playstation-store-gift-card.jpg",imageAlt:"Blue PlayStation Store gift card marked with a 100 dollar value",tag:"GAMING",description:"A little more credit for your next adventure.",details:"A fictional catalog entry for demonstrating product pages and the shopping cart. No real code is supplied.",specs:["Digital card concept","Regional restrictions may apply","Demo product"]},
+  {id:"keyboard",name:"Mechanical Keyboard",category:"pc",categoryLabel:"PC components",price:189,emoji:"⌨",image:"assets/rgb-mechanical-keyboard.jpg",imageAlt:"Black mechanical keyboard with multicolored backlit keys",tag:"SETUP PICK",description:"Tactile keys and a clean desk-ready design.",details:"A sample mechanical keyboard product. Use the page to demonstrate product information, pricing, and adding items to the cart.",specs:["Mechanical-style keyboard","Wired USB concept","Demo specification"]},
+  {id:"gpu",name:"GeForce RTX Graphics Card",category:"pc",categoryLabel:"PC components",price:1299,emoji:"▰",image:"assets/geforce-rtx-4080-graphics-card.jpg",imageAlt:"Black GeForce RTX 4080 graphics card with a large cooling fan",tag:"POWER",description:"A graphics upgrade for ambitious gaming builds.",details:"This is a sample graphics card listing, not a live offer. Its price and specification are illustrative only.",specs:["Graphics card concept","Check compatibility before purchase","Demo specification"]},
+  {id:"mouse",name:"Wireless Gaming Mouse",category:"pc",categoryLabel:"PC components",price:119,emoji:"⌁",image:"assets/wireless-gaming-mouse.jpg",imageAlt:"Black wireless gaming mouse with side buttons on a white background",tag:"ESSENTIAL",description:"Lightweight control for work and play.",details:"A sample peripheral listing used to demonstrate the NEXORA storefront experience.",specs:["Wireless mouse concept","Ergonomic design","Demo specification"]},
+  {id:"office-suite",name:"Productivity Suite",category:"digital",categoryLabel:"Digital product",price:79,emoji:"▦",image:"assets/microsoft-office-professional-plus-2024.jpg",imageAlt:"Microsoft Office Professional Plus 2024 software box",tag:"WORK SMART",description:"A software bundle concept for your everyday workflow.",details:"A sample software listing. A real store should state license terms, device limits, and supported platforms.",specs:["Software listing concept","License terms must be verified","Demo product"]},
+  {id:"headset",name:"Gaming Headset",category:"pc",categoryLabel:"PC components",price:159,emoji:"◉",image:"assets/rgb-gaming-headset.jpg",imageAlt:"Black over-ear gaming headset with RGB lighting and a boom microphone",tag:"IMMERSIVE",description:"A comfortable audio companion for long sessions.",details:"A fictional headset listing with illustrative price and details for a school project.",specs:["Gaming headset concept","Microphone included in concept","Demo specification"]}
 ];
 const CATEGORIES = {
   digital:{slug:"digital",label:"Digital products",url:"digital.html",description:"Software, subscriptions & more",number:"01 / DIGITAL",symbol:"⌘",className:"category-digital"},
@@ -19,7 +19,7 @@ const saveCart = cart => { localStorage.setItem("nexora-cart", JSON.stringify(ca
 function updateCartCount(){const cart=getCart();const count=Object.values(cart).reduce((sum,q)=>sum+q,0);document.querySelectorAll(".cart-count").forEach(el=>el.textContent=count);}
 function toast(message){document.querySelectorAll(".toast").forEach(el=>el.remove());const el=document.createElement("div");el.className="toast";el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),2300);}
 function addToCart(id){const product=PRODUCTS.find(p=>p.id===id);if(!product)return;const cart=getCart();cart[id]=(cart[id]||0)+1;saveCart(cart);toast(`${product.name} added to cart`);}
-function productCard(p){return `<article class="product-card"><a class="product-open" href="product.html?id=${encodeURIComponent(p.id)}" aria-label="View ${p.name}"><div class="product-art"><span class="product-tag">${p.tag}</span>${p.image? `<img class="product-image"src="${p.image}"alt="${p.name}"loading="lazy">`: `<span class="product-emoji">${p.emoji}</span>`}</div></a><div class="product-info"><span class="product-category">${p.categoryLabel}</span><h3><a href="product.html?id=${encodeURIComponent(p.id)}">${p.name}</a></h3><p class="product-description">${p.description}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="Add ${p.name} to cart" title="Add to cart">+</button></div></div></article>`;}
+function productCard(p){return `<article class="product-card"><a class="product-open" href="product.html?id=${encodeURIComponent(p.id)}" aria-label="View ${p.name}"><div class="product-art"><span class="product-tag">${p.tag}</span>${p.image? `<img class="product-image"src="${p.image}"alt="${escapeHtml(p.imageAlt)}"loading="lazy">`: `<span class="product-emoji">${p.emoji}</span>`}</div></a><div class="product-info"><span class="product-category">${p.categoryLabel}</span><h3><a href="product.html?id=${encodeURIComponent(p.id)}">${p.name}</a></h3><p class="product-description">${p.description}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-button" data-add="${p.id}" aria-label="Add ${p.name} to cart" title="Add to cart">+</button></div></div></article>`;}
 function renderProducts(target,products){const el=document.getElementById(target);if(el)el.innerHTML=products.map(productCard).join("");}
 function categoryCard(category){return `<a class="category-card ${category.className}" href="${category.url}"><span class="category-number">${category.number}</span><span class="category-symbol" aria-hidden="true">${category.symbol}</span><h3>${category.label}</h3><p>${category.description}</p><span class="circle-arrow" aria-hidden="true">↗</span></a>`;}
 function renderCategoryCards(target,categories){const holder=document.getElementById(target);if(holder)holder.innerHTML=categories.map(categoryCard).join("");}
@@ -28,9 +28,9 @@ function setupShop(){const grid=document.getElementById("shop-products");if(!gri
 function setupProduct(){const holder=document.getElementById("product-detail");if(!holder)return;const id=new URLSearchParams(location.search).get("id");const p=PRODUCTS.find(item=>item.id===id)||PRODUCTS[0];document.title=`${p.name} — NEXORA`;holder.innerHTML=`<div class="detail-art"><span class="product-tag">${p.tag}</span>${p.image
   ? `<img class="detail-image"
           src="${p.image}"
-          alt="${p.name}">`
+          alt="${escapeHtml(p.imageAlt)}">`
   : `<span class="detail-emoji">${p.emoji}</span>`}</div><div class="detail-copy"><span class="product-category">${p.categoryLabel}</span><h1>${p.name}</h1><p class="detail-description">${p.details}</p><div class="detail-price">${money(p.price)}</div><div class="detail-actions"><button class="button button-primary" data-add="${p.id}">Add to cart <span>＋</span></button><a class="button" style="border:1px solid var(--line)" href="cart.html">View cart ↗</a></div><div class="detail-note"><strong style="color:var(--text)">Product information</strong><ul>${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul><p>Prices and products are illustrative and for educational demonstration only.</p></div></div>`;renderProducts("related-products",PRODUCTS.filter(item=>item.id!==p.id).slice(0,4));}
-function setupCart(){const holder=document.getElementById("cart-content");if(!holder)return;function render(){const cart=getCart();const items=Object.entries(cart).filter(([id,q])=>PRODUCTS.some(p=>p.id===id)&&q>0).map(([id,q])=>({product:PRODUCTS.find(p=>p.id===id),quantity:q}));if(!items.length){holder.innerHTML=`<div class="cart-empty"><div class="empty-symbol">⌑</div><h2>Your cart is waiting.</h2><p>Explore the catalog and add something you like.</p><a class="button button-primary" href="shop.html">Explore products ↗</a></div>`;return;}const subtotal=items.reduce((sum,item)=>sum+item.product.price*item.quantity,0);holder.innerHTML=`<div class="cart-items">${items.map(({product:p,quantity:q})=>`<div class="cart-item"><div class="cart-thumb">${p.emoji}</div><div><h3>${p.name}</h3><small>${p.categoryLabel}</small><div class="quantity-control"><button data-qty="${p.id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${q}</span><button data-qty="${p.id}" data-change="1" aria-label="Increase quantity">+</button><button class="remove-button" data-remove="${p.id}">Remove</button></div></div><div class="cart-item-price">${money(p.price*q)}</div></div>`).join("")}</div><aside class="order-summary"><h3>Order summary</h3><div class="summary-row"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="summary-row"><span>Delivery</span><span>Calculated later</span></div><div class="summary-row summary-total"><span>Demo total</span><span>${money(subtotal)}</span></div><button id="checkout-button" class="button button-primary">Continue to checkout ↗</button><p class="summary-note">Demo only — no payment will be collected.</p></aside>`;document.getElementById("checkout-button").addEventListener("click",()=>{const client=window.supabaseClient;if(client){client.auth.getUser().then(({data:{user}})=>{if(user){toast("Demo checkout complete — no payment was taken.");}else{location.href="login.html?return=cart.html";}});}else{location.href="login.html?return=cart.html";}});}holder.addEventListener("click",e=>{const qty=e.target.closest("[data-qty]"),remove=e.target.closest("[data-remove]");if(qty){const cart=getCart(),id=qty.dataset.qty;cart[id]=(cart[id]||0)+Number(qty.dataset.change);if(cart[id]<=0)delete cart[id];saveCart(cart);render();}if(remove){const cart=getCart();delete cart[remove.dataset.remove];saveCart(cart);render();}});render();}
+function setupCart(){const holder=document.getElementById("cart-content");if(!holder)return;function render(){const cart=getCart();const items=Object.entries(cart).filter(([id,q])=>PRODUCTS.some(p=>p.id===id)&&q>0).map(([id,q])=>({product:PRODUCTS.find(p=>p.id===id),quantity:q}));if(!items.length){holder.innerHTML=`<div class="cart-empty"><div class="empty-symbol">⌑</div><h2>Your cart is waiting.</h2><p>Explore the catalog and add something you like.</p><a class="button button-primary" href="shop.html">Explore products ↗</a></div>`;return;}const subtotal=items.reduce((sum,item)=>sum+item.product.price*item.quantity,0);holder.innerHTML=`<div class="cart-items"><h2>Items in your cart</h2>${items.map(({product:p,quantity:q})=>`<div class="cart-item"><div class="cart-thumb">${p.emoji}</div><div><h3>${p.name}</h3><small>${p.categoryLabel}</small><div class="quantity-control"><button data-qty="${p.id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${q}</span><button data-qty="${p.id}" data-change="1" aria-label="Increase quantity">+</button><button class="remove-button" data-remove="${p.id}">Remove</button></div></div><div class="cart-item-price">${money(p.price*q)}</div></div>`).join("")}</div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="summary-row"><span>Delivery</span><span>Calculated later</span></div><div class="summary-row summary-total"><span>Demo total</span><span>${money(subtotal)}</span></div><button id="checkout-button" class="button button-primary">Continue to checkout ↗</button><p class="summary-note">Demo only — no payment will be collected.</p></aside>`;document.getElementById("checkout-button").addEventListener("click",()=>{const client=window.supabaseClient;if(client){client.auth.getUser().then(({data:{user}})=>{if(user){toast("Demo checkout complete — no payment was taken.");}else{location.href="login.html?return=cart.html";}});}else{location.href="login.html?return=cart.html";}});}holder.addEventListener("click",e=>{const qty=e.target.closest("[data-qty]"),remove=e.target.closest("[data-remove]");if(qty){const cart=getCart(),id=qty.dataset.qty;cart[id]=(cart[id]||0)+Number(qty.dataset.change);if(cart[id]<=0)delete cart[id];saveCart(cart);render();}if(remove){const cart=getCart();delete cart[remove.dataset.remove];saveCart(cart);render();}});render();}
 function setupCart(){
   const holder=document.getElementById("cart-content");
   if(!holder)return;
@@ -49,7 +49,7 @@ function setupCart(){
     const subtotalMillis=Math.round(subtotal*1000);
     const shippingMillis=subtotalMillis>=300000?0:8000;
     const totalMillis=subtotalMillis+shippingMillis;
-    holder.innerHTML=`<div class="cart-items">${items.map(({product:p,quantity:q})=>`<div class="cart-item"><div class="cart-thumb">${p.image?`<img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy">`:p.emoji}</div><div><h3>${p.name}</h3><small>${p.categoryLabel}</small><div class="quantity-control"><button data-qty="${p.id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${q}</span><button data-qty="${p.id}" data-change="1" aria-label="Increase quantity">+</button><button class="remove-button" data-remove="${p.id}">Remove</button></div></div><div class="cart-item-price">${money(p.price*q)}</div></div>`).join("")}</div><aside class="order-summary"><h3>Order summary</h3><div class="summary-row"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="summary-row"><span>Delivery</span><span>${money(shippingMillis/1000)}</span></div><div class="summary-row summary-total"><span>Demo total</span><span>${money(totalMillis/1000)}</span></div><form id="checkout-form" class="checkout-form" novalidate><label>Full name<input name="full_name" type="text" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Address<input name="address" type="text" autocomplete="street-address" required></label><label>City<input name="city" type="text" autocomplete="address-level2" required></label><label>Payment method<select name="payment_method" required><option value="simulated_card">Simulated card</option><option value="cash_on_delivery">Cash on delivery</option><option value="bank_transfer_demo">Demo bank transfer</option></select></label><button id="checkout-button" class="button button-primary" type="submit">Continue to checkout ↗</button><p id="checkout-feedback" class="form-feedback" aria-live="polite"></p></form><p class="summary-note">Demo only — no payment will be collected.</p></aside>`;
+    holder.innerHTML=`<div class="cart-items"><h2>Items in your cart</h2>${items.map(({product:p,quantity:q})=>`<div class="cart-item"><div class="cart-thumb">${p.image?`<img src="${p.image}" alt="${escapeHtml(p.imageAlt)}" loading="lazy">`:p.emoji}</div><div><h3>${p.name}</h3><small>${p.categoryLabel}</small><div class="quantity-control"><button data-qty="${p.id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${q}</span><button data-qty="${p.id}" data-change="1" aria-label="Increase quantity">+</button><button class="remove-button" data-remove="${p.id}">Remove</button></div></div><div class="cart-item-price">${money(p.price*q)}</div></div>`).join("")}</div><aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="summary-row"><span>Delivery</span><span>${money(shippingMillis/1000)}</span></div><div class="summary-row summary-total"><span>Demo total</span><span>${money(totalMillis/1000)}</span></div><form id="checkout-form" class="checkout-form" novalidate><label>Full name<input name="full_name" type="text" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Address<input name="address" type="text" autocomplete="street-address" required></label><label>City<input name="city" type="text" autocomplete="address-level2" required></label><label>Payment method<select name="payment_method" required><option value="simulated_card">Simulated card</option><option value="cash_on_delivery">Cash on delivery</option><option value="bank_transfer_demo">Demo bank transfer</option></select></label><button id="checkout-button" class="button button-primary" type="submit">Continue to checkout ↗</button><p id="checkout-feedback" class="form-feedback" aria-live="polite"></p></form><p class="summary-note">Demo only — no payment will be collected.</p></aside>`;
     const form=document.getElementById("checkout-form");
     form.addEventListener("submit",async event=>{
       event.preventDefault();
@@ -110,7 +110,87 @@ function setupCart(){
   });
   render();
 }
-function setupContact(){const form=document.getElementById("contact-form");if(!form)return;form.addEventListener("submit",e=>{e.preventDefault();document.getElementById("contact-feedback").textContent="Thanks! Your demo message has been validated.";form.reset();});}
+const CONTACT_DETAILS = {
+  email:"Toumiamine70@gmail.com",
+  phone:"99999999",
+  whatsapp:"99999999",
+  instagram:"*******",
+  facebook:"********",
+  tiktok:"********",
+  github:"********",
+  location:"********",
+  availability:"********"
+};
+function setupContactDetails(){
+  const list=document.getElementById("contact-list");
+  const card=document.getElementById("contact-card");
+  if(!list||!card)return;
+  const clean=value=>{
+    if(typeof value!=="string")return "";
+    const text=value.trim();
+    return text&&text.toUpperCase()!=="REMOVE_THIS_LINE"&&!/[\[\]{}<>]/.test(text)?text:"";
+  };
+  const entries=[];
+  const addEntry=(label,icon,value,href,external=false)=>{
+    if(!value)return;
+    entries.push({label,icon,value,href,external});
+  };
+  const email=clean(CONTACT_DETAILS.email);
+  if(email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    const [local,domain]=email.split("@");
+    addEntry("Email","✉",email,`mailto:${encodeURIComponent(local)}@${encodeURIComponent(domain)}`);
+  }else if(email)console.error("The contact email in CONTACT_DETAILS is invalid.");
+  const phone=clean(CONTACT_DETAILS.phone);
+  if(phone&&/^[+0-9().\-\s]+$/.test(phone))addEntry("Phone","☎",phone,`tel:${phone.replace(/\s/g,"")}`);
+  else if(phone)console.error("The contact phone in CONTACT_DETAILS is invalid.");
+  const whatsapp=clean(CONTACT_DETAILS.whatsapp);
+  if(whatsapp&&/^\d+$/.test(whatsapp))addEntry("WhatsApp","◉",whatsapp,`https://wa.me/${whatsapp}`,true);
+  else if(whatsapp)console.error("The WhatsApp number in CONTACT_DETAILS must contain digits only.");
+  const socials=[
+    ["instagram","Instagram","◎"],
+    ["facebook","Facebook","f"],
+    ["tiktok","TikTok","♪"],
+    ["github","GitHub","⌘"]
+  ];
+  socials.forEach(([key,label,icon])=>{
+    const value=clean(CONTACT_DETAILS[key]);
+    if(!value)return;
+    let url;
+    try{url=new URL(value);}catch{console.error(`The ${label} URL in CONTACT_DETAILS is invalid.`);return;}
+    if(url.protocol!=="https:"&&url.protocol!=="http:"){console.error(`The ${label} URL in CONTACT_DETAILS must use HTTP or HTTPS.`);return;}
+    addEntry(label,icon,value,url.href,true);
+  });
+  const location=clean(CONTACT_DETAILS.location);
+  if(location)addEntry("Location","⌖",location);
+  const availability=clean(CONTACT_DETAILS.availability);
+  if(availability)addEntry("Availability","◷",availability);
+  list.replaceChildren(...entries.map(entry=>{
+    const item=document.createElement("li");
+    const icon=document.createElement("span");
+    icon.className="contact-icon";
+    icon.setAttribute("aria-hidden","true");
+    icon.textContent=entry.icon;
+    const text=`${entry.label}: ${entry.value}`;
+    if(entry.href){
+      const link=document.createElement("a");
+      link.href=entry.href;
+      link.textContent=text;
+      if(entry.external){
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+      }
+      item.append(icon,link);
+    }else{
+      const detail=document.createElement("span");
+      detail.className="contact-detail";
+      detail.textContent=text;
+      item.append(icon,detail);
+    }
+    return item;
+  }));
+  card.hidden=entries.length===0;
+}
+function setupContact(){setupContactDetails();const form=document.getElementById("contact-form");if(!form)return;form.addEventListener("submit",e=>{e.preventDefault();document.getElementById("contact-feedback").textContent="Thanks! Your demo message has been validated.";form.reset();});}
 document.addEventListener("click",e=>{const button=e.target.closest("[data-add]");if(button)addToCart(button.dataset.add);});
 const menuToggle=document.querySelector(".menu-toggle");if(menuToggle){menuToggle.addEventListener("click",()=>{const nav=document.querySelector(".nav");const open=nav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));});}
 

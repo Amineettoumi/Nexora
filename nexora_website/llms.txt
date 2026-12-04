@@ -1,0 +1,6 @@
+# Nexora 
+> Boutique en linge de composont informatique et jeux video , livraison en Tunisie.
+## Pages principales
+- [Accueil](https://nexora-chi-pink.vercel.app/index.html): présentation de la boutique
+- [Produits](https://nexora-chi-pink.vercel.app/shop.html): catalogue et prix
+- [Contact](https://mon-site.vercel.app/contact.html): formulaire et coordonnées

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /panier/
+Disallow: /admin/
+Disallow: /compte/
+Sitemap: https://nexora-chi-pink.vercel.app/sitemap.xml
